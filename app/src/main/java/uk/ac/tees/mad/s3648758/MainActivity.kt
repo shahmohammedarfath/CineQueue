@@ -11,9 +11,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import uk.ac.tees.mad.s3648758.screens.HomeScreen
 import uk.ac.tees.mad.s3648758.screens.LandingScreen
 import uk.ac.tees.mad.s3648758.screens.LoginScreen
@@ -66,8 +68,22 @@ fun App(modifier: Modifier = Modifier) {
                 LandingScreen(navController, userViewModel, movieViewModel)
             }
 
-            composable(route = "details/{mediaType}/{id}") {
-                TitleDetailsScreen(navController, detailsViewModel, mediaType, titleId)
+            composable(
+                route = "details/{titleId}/{mediaType}",
+                arguments = listOf(
+                    navArgument("titleId") { type = NavType.IntType },
+                    navArgument("mediaType") { type = NavType.StringType }
+                )
+            ) { backStackEntry ->
+                val titleId = backStackEntry.arguments?.getInt("titleId") ?: 0
+                val mediaType = backStackEntry.arguments?.getString("mediaType")
+
+                TitleDetailsScreen(
+                    navHostController = navController,
+                    detailsViewModel = detailsViewModel,
+                    titleId = titleId,
+                    mediaType = mediaType
+                )
             }
         }
     }

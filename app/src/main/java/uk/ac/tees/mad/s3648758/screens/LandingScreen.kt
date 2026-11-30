@@ -1,5 +1,6 @@
 package uk.ac.tees.mad.s3648758.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil3.compose.AsyncImage
@@ -134,7 +137,14 @@ fun LandingScreen(
                             // can share the same number.
                             key = { "${it.mediaType}-${it.id}" }
                         ) { title ->
-                            Row(modifier = Modifier.fillMaxWidth()) {
+                            val resolvedMediaType = title.mediaType ?: "movie"
+
+                            Row(modifier = Modifier
+                                    .fillMaxWidth()
+                                .clickable{
+                                    navHostController.navigate("details/${title.id}/$resolvedMediaType")
+                                }
+                            ) {
 
                                 // Coil downloads and caches the poster image.
                                 AsyncImage(
@@ -172,11 +182,9 @@ fun LandingScreen(
             }
         }
 
-        // Attribution that TMDB requires for using its data.
         Text(
             text = "This product uses the TMDB API but is not endorsed or certified by TMDB.",
             style = MaterialTheme.typography.labelSmall
         )
     }
-
 }
