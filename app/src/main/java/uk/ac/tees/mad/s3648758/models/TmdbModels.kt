@@ -40,6 +40,8 @@ data class TitleDetails(
     val overview: String?,
     @SerializedName("poster_path")
     val posterPath: String?,
+    @SerializedName("backdrop_path")
+    val backdropPath: String?,
     @SerializedName("release_date")
     val releaseDate: String?,
     @SerializedName("first_air_date")
@@ -49,8 +51,8 @@ data class TitleDetails(
     // For movies only
     val runtime: Int?,
     // For TV Series only
-    @SerializedName("number_of_seasons")
-    val numberOfSeasons: Int?,
+//    @SerializedName("number_of_seasons")
+//    val numberOfSeasons: Int?,
     val genres: List<Genre>?
 ) {
     val displayTitle: String
