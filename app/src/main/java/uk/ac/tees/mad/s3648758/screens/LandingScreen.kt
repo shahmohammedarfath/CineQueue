@@ -70,6 +70,7 @@ fun LandingScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
+
         ) {
             Text(
                 text = "Hi, ${userViewModel.username}",

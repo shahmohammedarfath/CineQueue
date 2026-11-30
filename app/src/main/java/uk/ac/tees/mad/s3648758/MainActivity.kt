@@ -17,8 +17,10 @@ import androidx.navigation.compose.rememberNavController
 import uk.ac.tees.mad.s3648758.screens.HomeScreen
 import uk.ac.tees.mad.s3648758.screens.LandingScreen
 import uk.ac.tees.mad.s3648758.screens.LoginScreen
+import uk.ac.tees.mad.s3648758.screens.TitleDetailsScreen
 import uk.ac.tees.mad.s3648758.ui.theme.CineQueueTheme
 import uk.ac.tees.mad.s3648758.view_models.MovieViewModel
+import uk.ac.tees.mad.s3648758.view_models.TitleDetailsViewModel
 import uk.ac.tees.mad.s3648758.view_models.UserViewModel
 
 class MainActivity : ComponentActivity() {
@@ -48,6 +50,8 @@ fun App(modifier: Modifier = Modifier) {
 
         val movieViewModel: MovieViewModel = viewModel()
 
+        val detailsViewModel: TitleDetailsViewModel = viewModel()
+
         NavHost(
             navController = navController,
 
@@ -62,8 +66,8 @@ fun App(modifier: Modifier = Modifier) {
                 LandingScreen(navController, userViewModel, movieViewModel)
             }
 
-            composable(route = "home") {
-                HomeScreen()
+            composable(route = "details/{mediaType}/{id}") {
+                TitleDetailsScreen(navController, detailsViewModel, mediaType, titleId)
             }
         }
     }

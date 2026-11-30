@@ -166,6 +166,7 @@ fun TitleDetailsScreen(
     }
 
     Text(
-        text = "This product uses the TMDB API but is not endorsed and certified by "
+        text = "This product uses the TMDB API but is not endorsed and certified by TMDB.",
+        style = MaterialTheme.typography.labelSmall
     )
 }
