@@ -1,6 +1,7 @@
 package uk.ac.tees.mad.s3648758.api
 
 import android.util.Log
+import com.google.android.gms.common.api.internal.ApiKey
 import okhttp3.MediaType
 import retrofit2.Call
 import retrofit2.Callback
@@ -35,6 +36,16 @@ interface TmdbApi {
         @Path("id") id: Int,
         @Query("api_key") apiKey: String
     ): Call<TitleDetails>
+
+    @GET("movie/popular")
+    fun getMovies(
+        @Query("api_key") apiKey: String
+    ): Call<TrendingResponse>
+
+    @GET("tv/popular")
+    fun getTvSeries(
+        @Query("api_key") apiKey: String
+    ): Call<TrendingResponse>
 }
 
 //class TmdbApiCall() {
@@ -176,6 +187,64 @@ class TmdbApiCall {
             ) {
                 Log.e("package:mine", "Failed to fetch details - ${t?.message ?: "Unknown error"}")
                 onError("Could not fetch details")
+            }
+        })
+    }
+
+    fun getMovies(
+        apiKey: String,
+        onSuccess: (TrendingResponse) -> Unit = { _ ->},
+        onError: (message: String) -> Unit = {}
+    ) {
+        enqueueListCall(
+            call = service.getMovies(apiKey),
+            label = "movies",
+            onSuccess = onSuccess,
+            onError = onError
+        )
+    }
+
+    fun getTvSeries(
+        apiKey: String,
+        onSuccess: (TrendingResponse) -> Unit = { _ ->},
+        onError: (message: String) -> Unit = {}
+    ) {
+        enqueueListCall(
+            call = service.getTvSeries(apiKey),
+            label = "TV Series",
+            onSuccess = onSuccess,
+            onError = onError
+        )
+    }
+
+    private fun enqueueListCall(
+        call: Call<TrendingResponse>,
+        label: String,
+        onSuccess: (TrendingResponse) -> Unit,
+        onError: (message: String) -> Unit
+    ) {
+        call.enqueue(object: Callback<TrendingResponse> {
+            override fun onResponse(
+                call: Call<TrendingResponse>?,
+                response: Response<TrendingResponse>?
+            ) {
+                response?.let {
+                    if (response.isSuccessful) {
+                        Log.d("package:mine", response.raw().message)
+                        response.body()?.let { body -> onSuccess(body) }
+                    } else {
+                        Log.e("package:mine", "Something went wrong ($label) - ${response.message()}")
+                        onError("Something went wrong - ${response.message()}")
+                    }
+                }
+            }
+
+            override fun onFailure(
+                call: Call<TrendingResponse>?,
+                t: Throwable?
+            ) {
+                Log.e("package:mine", "Failed to fetch $label - ${t?.message ?: "Unknown error"}")
+                onError("Could not fetch $label")
             }
         })
     }
