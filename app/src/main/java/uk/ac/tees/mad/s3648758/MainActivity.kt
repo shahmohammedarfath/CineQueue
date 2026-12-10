@@ -29,13 +29,11 @@ import uk.ac.tees.mad.s3648758.view_models.MovieViewModel
 import uk.ac.tees.mad.s3648758.view_models.TitleDetailsViewModel
 import uk.ac.tees.mad.s3648758.view_models.UserViewModel
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHost
 import uk.ac.tees.mad.s3648758.navigation.BottonNavItem
 import uk.ac.tees.mad.s3648758.screens.MoviesScreen
-import uk.ac.tees.mad.s3648758.screens.ProfileScreen
+//import uk.ac.tees.mad.s3648758.screens.
 import uk.ac.tees.mad.s3648758.screens.SeriesScreen
 
 class MainActivity : ComponentActivity() {
@@ -44,11 +42,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CineQueueTheme {
-//                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//                    App(
-//                        modifier = Modifier.padding(innerPadding)
-//                    )
-//                }
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    App(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
         }
     }
@@ -154,16 +152,16 @@ fun App(modifier: Modifier = Modifier) {
                 }
 
                 composable(route = "movies") {
-                    MoviesScreen(navController)
+                    MoviesScreen(navController, movieViewModel)
                 }
 
                 composable("series") {
-                    SeriesScreen(navController)
+                    SeriesScreen(navController, movieViewModel)
                 }
 
-                composable(route = "profile") {
-                    ProfileScreen(navController)
-                }
+//                composable(route = "profile") {
+//                    ProfileScreen(navController)
+//                }
 
                 composable(
                     route = "details/{titleId}/{mediaType}",
