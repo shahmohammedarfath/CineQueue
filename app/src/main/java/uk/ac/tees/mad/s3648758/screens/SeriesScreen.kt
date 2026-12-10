@@ -35,9 +35,9 @@ fun SeriesScreen(
     movieViewModel: MovieViewModel,
     modifier: Modifier = Modifier
 ) {
-    val series by movieViewModel.moviesFlow.collectAsState()
-    val isLoading by movieViewModel.isMovieLoadingFlow.collectAsState()
-    val errorMessage by movieViewModel.moviesErrorFlow.collectAsState()
+    val series by movieViewModel.seriesFlow.collectAsState()
+    val isLoading by movieViewModel.isSeriesLoadingFlow.collectAsState()
+    val errorMessage by movieViewModel.seriesErrorFlow.collectAsState()
 
     Column(modifier = modifier.fillMaxSize().padding(16.dp)) {
         Text(
@@ -104,14 +104,14 @@ fun SeriesScreen(
                                     )
                                     Text(
                                         text = listOfNotNull(
-                                            "Movie",
+                                            "TV",
                                             show.year.ifBlank {null}
-                                        ).joinToString(" . "),
+                                        ).joinToString(" • "),
                                         style = MaterialTheme.typography.bodySmall
                                     )
                                     show.voteAverage?.let {
                                         Text(
-                                            text = $$"★ ${\"%.1f\".format(it)}",
+                                            text = "★ ${"%.1f".format(it)}",
                                             style = MaterialTheme.typography.bodyMedium
                                         )
                                     }

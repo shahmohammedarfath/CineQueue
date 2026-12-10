@@ -31,6 +31,7 @@ import androidx.navigation.NavHostController
 import coil3.compose.AsyncImage
 import uk.ac.tees.mad.s3648758.models.TmdbTitle
 import uk.ac.tees.mad.s3648758.view_models.TitleDetailsViewModel
+import java.util.Locale
 
 @Composable
 fun TitleDetailsScreen(
@@ -97,7 +98,7 @@ fun TitleDetailsScreen(
                             mediaType?.replaceFirstChar { it.uppercase() },
                             current.year.ifBlank { null },
                             current.runtime?.let { "${it} min" }
-                        ).joinToString { " . " }
+                        ).joinToString(" • ")
 
                         if (meta.isNotBlank()) {
                             Text(
@@ -109,7 +110,7 @@ fun TitleDetailsScreen(
                         current.voteAverage?.let { rating ->
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = meta,
+                                text = "★ ${String.format(Locale.US, "%.1f", rating)}",
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
@@ -164,10 +165,10 @@ fun TitleDetailsScreen(
                 ) { Text(text = "Try again") }
             }
         }
-    }
 
-    Text(
-        text = "This product uses the TMDB API but is not endorsed and certified by TMDB.",
-        style = MaterialTheme.typography.labelSmall
-    )
+        Text(
+            text = "This product uses the TMDB API but is not endorsed and certified by TMDB.",
+            style = MaterialTheme.typography.labelSmall
+        )
+    }
 }

@@ -16,28 +16,6 @@ import kotlin.collections.isNotEmpty
 
 class MovieViewModel : ViewModel(){
 
-//    var titles by mutableStateOf<List<TmdbTitle>>(emptyList())
-//        private set
-//
-//    var isLoading by mutableStateOf(false)
-//        private set
-//
-//    var errorMessage by mutableStateOf<String?>(null)
-//        private set
-//
-//    suspend fun loadTrending() {
-//
-//        if (titles.isNotEmpty()) return
-//
-//        isLoading = true
-//        errorMessage = null
-//
-//        try {
-//
-//            val response = Retro
-//        }
-//    }
-
     // Trending
     private val _titlesDataFlow = MutableStateFlow<List<TmdbTitle>>(emptyList())
     val titlesDataFlow: StateFlow<List<TmdbTitle>>
@@ -149,6 +127,7 @@ class MovieViewModel : ViewModel(){
                     _seriesFlow.value = response.results.orEmpty().map { item ->
                         if (item.mediaType.isNullOrBlank()) item.copy(mediaType = "tv") else item
                     }
+                    _isSeriesLoadingFlow.value = false
                 },
                 onError = { message ->
                     _seriesErrorFlow.value = message

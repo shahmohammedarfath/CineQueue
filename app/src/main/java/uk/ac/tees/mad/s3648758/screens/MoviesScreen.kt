@@ -31,6 +31,7 @@ import coil3.compose.AsyncImage
 import uk.ac.tees.mad.s3648758.models.TmdbTitle
 import uk.ac.tees.mad.s3648758.ui.theme.CineQueueTheme
 import uk.ac.tees.mad.s3648758.view_models.MovieViewModel
+import java.util.Locale
 
 @Composable
 fun MoviesScreen(
@@ -125,7 +126,7 @@ fun MoviesScreen(
                                     )
                                     movie.voteAverage?.let {
                                         Text(
-                                            text = $$"★ ${\"%.1f\".format(it)}",
+                                            text = "★ ${"%.1f".format(it)}",
                                             style = MaterialTheme.typography.bodyMedium
                                         )
                                     }
