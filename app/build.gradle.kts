@@ -63,6 +63,14 @@ dependencies {
     // Source: https://mvnrepository.com/artifact/androidx.compose.material/material-icons-extended
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
+    // Room
+    // Source: https://mvnrepository.com/artifact/androidx.room/room-runtime
+    implementation("androidx.room:room-runtime:2.8.5")
+    // Source: https://mvnrepository.com/artifact/androidx.room/room-ktx
+    implementation("androidx.room:room-ktx:2.8.5")
+    // Source: https://mvnrepository.com/artifact/androidx.room/room-compiler
+    implementation("androidx.room:room-compiler:2.8.5")
+
 
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

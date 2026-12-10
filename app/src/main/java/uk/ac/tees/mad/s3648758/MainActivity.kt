@@ -160,9 +160,9 @@ fun App(modifier: Modifier = Modifier) {
                     SeriesScreen(navController, movieViewModel)
                 }
 
-//                composable(route = "profile") {
-//                    ProfileScreen(navController)
-//                }
+                composable(route = "profile") {
+                    ProfileScreen(navController)
+                }
 
                 composable(
                     route = "details/{titleId}/{mediaType}",
