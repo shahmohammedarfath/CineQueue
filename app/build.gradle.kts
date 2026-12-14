@@ -12,6 +12,10 @@ val localProps = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
+configurations.all {
+    exclude(group = "com.intellij", module = "annotations")
+}
+
 android {
     namespace = "uk.ac.tees.mad.s3648758"
     compileSdk {
@@ -61,15 +65,18 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+
     // Source: https://mvnrepository.com/artifact/androidx.compose.material/material-icons-extended
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
-    // Room
-    // Source: https://mvnrepository.com/artifact/androidx.room/room-runtime
+// Room
+// Source: https://mvnrepository.com/artifact/androidx.room/room-runtime
     implementation("androidx.room:room-runtime:2.8.5")
-    // Source: https://mvnrepository.com/artifact/androidx.room/room-ktx
+
+// Source: https://mvnrepository.com/artifact/androidx.room/room-ktx
     implementation("androidx.room:room-ktx:2.8.5")
-    // Source: https://mvnrepository.com/artifact/androidx.room/room-compiler
+
+// Source: https://mvnrepository.com/artifact/androidx.room/room-compiler
     ksp("androidx.room:room-compiler:2.8.5")
 
 

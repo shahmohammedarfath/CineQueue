@@ -1,8 +1,6 @@
 package uk.ac.tees.mad.s3648758.api
 
 import android.util.Log
-import com.google.android.gms.common.api.internal.ApiKey
-import okhttp3.MediaType
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -119,34 +117,12 @@ class TmdbApiCall {
         onSuccess: (TrendingResponse) -> Unit = {_ ->},
         onError: (message: String) -> Unit = {}
     ) {
-        val call: Call<TrendingResponse> = service.getTrending(apiKey)
-
-        call.enqueue(object : Callback<TrendingResponse> {
-            override fun onResponse(
-                call: Call<TrendingResponse>?,
-                response: Response<TrendingResponse>
-            ) {
-                response?.let {
-                    if (response.isSuccessful) {
-                        Log.d("package:mine", response.raw().message)
-                        response.body()?.let {
-                            body -> onSuccess(body)
-                        }
-                    } else {
-                        Log.e("package:mine", "Something went wrong - ${response.message()}")
-                        onError("Something went wrong - ${response.message()}")
-                    }
-                }
-            }
-
-            override fun onFailure(
-                call: Call<TrendingResponse?>,
-                t: Throwable
-            ) {
-                Log.e("package:mine", "Failed tp fetch data - ${t?.message ?: "Unknown error"}")
-                onError("Could not fetch data")
-            }
-        })
+        enqueueListCall(
+            call = service.getTrending(apiKey),
+            label = "trending",
+            onSuccess = onSuccess,
+            onError = onError
+        )
     }
 
     fun getTitleDetails(
