@@ -15,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,6 +32,7 @@ import androidx.navigation.NavHostController
 import coil3.compose.AsyncImage
 import uk.ac.tees.mad.s3648758.models.TmdbTitle
 import uk.ac.tees.mad.s3648758.view_models.TitleDetailsViewModel
+import uk.ac.tees.mad.s3648758.view_models.WatchlistViewModel
 import java.util.Locale
 
 @Composable
@@ -40,11 +42,20 @@ fun TitleDetailsScreen(
     titleId: Int,
     mediaType: String?,
     fallbackTitle: TmdbTitle? = null,
+    watchlistViewModel: WatchlistViewModel,
     modifier: Modifier = Modifier
 ) {
     val details by detailsViewModel.detailsFlow.collectAsState()
     val isLoading by detailsViewModel.isLoadingFlow.collectAsState()
     val errorMessage by detailsViewModel.errorMessageFlow.collectAsState()
+
+    val normalizedMediaType = if (mediaType == "tv") "tv" else "movie"
+    val isInWatchlist by watchlistViewModel
+        .observeIsInWatchlist(titleId, normalizedMediaType)
+        .collectAsState(initial = false)
+    val isWatched by watchlistViewModel
+        .observeIsWatched(titleId, normalizedMediaType)
+        .collectAsState(initial = false)
 
     LaunchedEffect(titleId, mediaType) {
         detailsViewModel.loadDetails(
@@ -123,7 +134,73 @@ fun TitleDetailsScreen(
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Button(
+                                onClick = {
+                                    watchlistViewModel.toggleWatchlist(
+                                        details = current,
+                                        mediaType = normalizedMediaType,
+                                        currentlySaved = isInWatchlist
+                                    )
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(text = if (isInWatchlist) "In Watchlist" else "+ Watchlist")
+                            }
+
+                            OutlinedButton(
+                                onClick = {
+                                    watchlistViewModel.toggleWatched(
+                                        details = current,
+                                        mediaType = normalizedMediaType,
+                                        currentlyWatched = isWatched
+                                    )
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(text = if (isWatched) "Watched" else "Mark Watched")
+                            }
+                        }
                     }
+
+//                    Spacer(modifier = Modifier.height(14.dp))
+
+//                    Row(
+//                        modifier = Modifier.fillMaxWidth(),
+//                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+//                    ) {
+//                        Button(
+//                            onClick = {
+//                                watchlistViewModel.toggleWatchlist(
+//                                    details = current,
+//                                    mediaType = normalizedMediaType,
+//                                    currentlySaved = isInWatchlist
+//                                )
+//                            },
+//                            modifier = Modifier.weight(1f)
+//                        ) {
+//                            Text(text = if (isInWatchlist) "In Watchlist" else "+ Watchlist")
+//                        }
+//
+//                        OutlinedButton(
+//                            onClick = {
+//                                watchlistViewModel.toggleWatched(
+//                                    details = current,
+//                                    mediaType = normalizedMediaType,
+//                                    currentlyWatched = isWatched
+//                                )
+//                            },
+//                            modifier = Modifier.weight(1f)
+//                        ) {
+//                            Text(text = if (isWatched) "Watched" else "Mark Watched")
+//                        }
+//                    }
                 }
 
                 if (!current.tagline.isNullOrBlank()) {

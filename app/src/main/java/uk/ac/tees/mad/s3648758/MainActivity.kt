@@ -13,6 +13,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
@@ -33,8 +34,10 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import uk.ac.tees.mad.s3648758.navigation.BottonNavItem
 import uk.ac.tees.mad.s3648758.screens.MoviesScreen
+import uk.ac.tees.mad.s3648758.screens.ProfileScreen
 //import uk.ac.tees.mad.s3648758.screens.
 import uk.ac.tees.mad.s3648758.screens.SeriesScreen
+import uk.ac.tees.mad.s3648758.view_models.WatchlistViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,12 +64,17 @@ fun App(modifier: Modifier = Modifier) {
         val userViewModel: UserViewModel = viewModel()
         val movieViewModel: MovieViewModel = viewModel()
         val detailsViewModel: TitleDetailsViewModel = viewModel()
+        val watchlistViewModel: WatchlistViewModel = viewModel()
 
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentDestination = navBackStackEntry?.destination
         val currentRoute = currentDestination?.route
 
         val showBottomBar = BottonNavItem.items.any() { it.route == currentRoute }
+
+        LaunchedEffect(userViewModel.isLoggedIn) {
+            watchlistViewModel.syncCurrentUser()
+        }
 
 //        NavHost(
 //            navController = navController,
@@ -161,7 +169,7 @@ fun App(modifier: Modifier = Modifier) {
                 }
 
                 composable(route = "profile") {
-                    ProfileScreen(navController)
+                    ProfileScreen(navController, userViewModel, watchlistViewModel)
                 }
 
                 composable(
@@ -177,6 +185,7 @@ fun App(modifier: Modifier = Modifier) {
                     TitleDetailsScreen(
                         navHostController = navController,
                         detailsViewModel = detailsViewModel,
+                        watchlistViewModel = watchlistViewModel,
                         titleId = titleId,
                         mediaType = mediaType
                     )
@@ -185,9 +194,3 @@ fun App(modifier: Modifier = Modifier) {
         }
     }
 }
-
-//@Preview
-//@Composable
-//fun AppPreview() {
-//    App()
-//}

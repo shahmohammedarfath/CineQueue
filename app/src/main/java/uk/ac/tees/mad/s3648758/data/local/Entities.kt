@@ -29,7 +29,7 @@ data class WatchlistEntity(
     val title: String,
     val posterPath: String?,
     val releaseYear: String,
-    val voteAverage: Double,
+    val voteAverage: Double?,
     val overview: String?,
     val addedAt: Long = System.currentTimeMillis()
 )

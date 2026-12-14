@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id("com.google.gms.google-services")
+    id("com.google.devtools.ksp") version "2.3.15"
 }
 
 val localProps = Properties().apply {
@@ -69,7 +70,7 @@ dependencies {
     // Source: https://mvnrepository.com/artifact/androidx.room/room-ktx
     implementation("androidx.room:room-ktx:2.8.5")
     // Source: https://mvnrepository.com/artifact/androidx.room/room-compiler
-    implementation("androidx.room:room-compiler:2.8.5")
+    ksp("androidx.room:room-compiler:2.8.5")
 
 
     implementation(libs.androidx.lifecycle.runtime.ktx)
